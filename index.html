@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101713">
+  <title>Автоперекуп Online</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0d1410;--panel:#17221b;--line:#2b3b30;--green:#73e29a;--muted:#a9b8ad}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1b3022,var(--bg) 55%);color:#f2f7f3;font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+    header{padding:22px 18px 14px;max-width:980px;margin:auto}h1{font-size:clamp(25px,6vw,38px);margin:0}h1 span{color:var(--green)}.sub{color:var(--muted);margin-top:5px}
+    main{max-width:980px;margin:auto;padding:0 14px 100px}.balance{background:linear-gradient(120deg,#1d3827,#17251c);border:1px solid #41674d;border-radius:20px;padding:18px;margin:12px 0}
+    .money{font-size:32px;font-weight:800;color:var(--green)}.muted{color:var(--muted);font-size:13px}
+    .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:sticky;top:0;background:#0d1410ee;padding:10px 0;z-index:2}
+    button,input{font:inherit}button{border:1px solid var(--line);background:#223329;color:#f5fff7;padding:11px 13px;border-radius:12px;cursor:pointer}
+    button.primary{background:var(--green);color:#092012;border:0;font-weight:750}button:disabled{opacity:.45;cursor:not-allowed}
+    .tabs button{padding:10px 4px;font-size:13px}.tabs button.active{border-color:var(--green);color:var(--green)}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:12px}.row h3{margin:0 0 4px}.price{font-weight:750;color:var(--green);white-space:nowrap}
+    input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d1711;color:white;margin:6px 0 12px}
+    label{font-size:13px;color:var(--muted)}.hidden{display:none!important}.notice{padding:12px;border-radius:12px;background:#1b2b20;color:#d9f4e1;margin:10px 0}
+    .chatlog{height:240px;overflow:auto;background:#0c130e;border:1px solid var(--line);border-radius:12px;padding:10px}.msg{padding:6px 0;border-bottom:1px solid #26342a;font-size:14px}
+    footer{color:var(--muted);font-size:12px;text-align:center;padding:24px}
+    @media(min-width:650px){.tabs{grid-template-columns:repeat(5,1fr)}}
+  </style>
+</head>
+<body>
+<header><h1>🚗 АВТОПЕРЕКУП <span>ONLINE</span></h1><div class="sub">Покупай выгодно. Продавай дороже. Стань легендой рынка.</div></header>
+<main>
+  <section id="auth" class="card">
+    <h2>Вход в игру</h2>
+    <p class="muted">Создай аккаунт с почтой и паролем. Прогресс будет храниться онлайн.</p>
+    <label for="email">Электронная почта</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+    <label for="password">Пароль (не менее 6 символов)</label><input id="password" type="password" autocomplete="current-password" placeholder="Пароль">
+    <div class="row"><button class="primary" id="register">Регистрация</button><button id="login">Войти</button></div>
+    <div id="authmsg" class="muted" aria-live="polite"></div>
+  </section>
+  <section id="game" class="hidden">
+    <div class="balance"><div class="muted">ТВОЙ ИГРОВОЙ БАЛАНС</div><div class="money" id="balance">250 000 ₽</div><div class="muted" id="player"></div></div>
+    <nav class="tabs">
+      <button class="active" data-tab="market">🚘 Рынок</button><button data-tab="garage">🅿️ Гараж</button><button data-tab="auction">🔨 Аукцион</button><button data-tab="chat">💬 Чат</button><button data-tab="account">👤 Профиль</button>
+    </nav>
+    <section id="tab-market"><h2>Автомобильный рынок</h2><p class="muted">Покупай машины по фиксированной цене. Позже их можно будет выставить на аукцион.</p><div id="marketlist"></div></section>
+    <section id="tab-garage" class="hidden"><h2>Мой гараж</h2><div id="garageList"></div></section>
+    <section id="tab-auction" class="hidden"><h2>Общий аукцион</h2><p class="muted">Здесь отображаются предложения всех игроков.</p><div id="auctionList"></div></section>
+    <section id="tab-chat" class="hidden"><h2>Общий чат</h2><div id="chatlog" class="chatlog"></div><input id="chatinput" maxlength="300" placeholder="Напиши сообщение…"><button class="primary" id="sendchat">Отправить</button></section>
+    <section id="tab-account" class="hidden"><h2>Профиль</h2><div class="card"><div id="profileinfo"></div><button id="logout">Выйти из аккаунта</button></div></section>
+  </section>
+  <div id="globalmsg" class="notice hidden" aria-live="polite"></div>
+  <footer>Автоперекуп Online · Игровая валюта не имеет денежной стоимости.</footer>
+</main>
+<script type="module">
+  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+  // Вставь URL и anon key проекта Supabase в эти две строки.
+  const SUPABASE_URL = 'ВСТАВЬ_URL_SUPABASE';
+  const SUPABASE_ANON_KEY = 'ВСТАВЬ_ANON_KEY';
+  const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('ВСТАВЬ');
+  const sb = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+  const $ = id => document.getElementById(id);
+  const rub = n => new Intl.NumberFormat('ru-RU').format(n) + ' ₽';
+  const catalog = [
+    {id:'priora',name:'LADA Priora',year:2012,price:150000, resale:177000,emoji:'🚗'},
+    {id:'seven',name:'ВАЗ 2107',year:2008,price:85000,resale:102000,emoji:'🚙'},
+    {id:'e36',name:'BMW 3 Series E36',year:1997,price:210000,resale:248000,emoji:'🚘'},
+    {id:'focus',name:'Ford Focus II',year:2008,price:235000,resale:272000,emoji:'🚕'}
+  ];
+  let user=null, profile=null, cars=[], listings=[], chatChannel=null;
+  function notify(s){$('globalmsg').textContent=s;$('globalmsg').classList.remove('hidden');setTimeout(()=>$('globalmsg').classList.add('hidden'),4500)}
+  function showGame(){ $('auth').classList.add('hidden');$('game').classList.remove('hidden'); }
+  function showAuth(){ $('game').classList.add('hidden');$('auth').classList.remove('hidden'); }
+  async function refresh(){
+    if(!sb||!user)return;
+    const [{data:p,error:pe},{data:c,error:ce},{data:l,error:le}] = await Promise.all([
+      sb.from('profiles').select('*').eq('id',user.id).single(),
+      sb.from('cars').select('*').eq('owner_id',user.id).order('created_at',{ascending:false}),
+      sb.from('auction_listings').select('id,price,status,created_at,cars(id,name,year,owner_id)').eq('status','active').order('created_at',{ascending:false})
+    ]);
+    if(pe||ce||le){notify((pe||ce||le).message);return}
+    profile=p;cars=c||[];listings=l||[];
+    $('balance').textContent=rub(profile.balance);$('player').textContent='Игрок: '+(profile.nickname||user.email||'Перекупщик');
+    $('profileinfo').textContent=(profile.nickname||'Перекупщик')+' · Уровень '+profile.level+' · Куплено машин: '+cars.length;
+    renderMarket();renderGarage();renderAuction();
+  }
+  function renderMarket(){
+    $('marketlist').innerHTML=catalog.map(x=>`<div class="card"><div class="row"><div><h3>${x.emoji} ${x.name}</h3><div class="muted">${x.year} год · Оценка перепродажи ${rub(x.resale)}</div></div><div class="price">${rub(x.price)}</div></div><button class="primary buy" data-id="${x.id}" style="width:100%;margin-top:12px">Купить</button></div>`).join('');
+    document.querySelectorAll('.buy').forEach(b=>b.onclick=()=>buyCar(b.dataset.id));
+  }
+  async function buyCar(id){
+    const x=catalog.find(c=>c.id===id);const {error}=await sb.rpc('buy_catalog_car',{p_catalog_id:id});
+    if(error)notify(error.message);else{notify('Автомобиль куплен: '+x.name);refresh()}
+  }
+  function renderGarage(){
+    $('garageList').innerHTML=cars.length?cars.map(c=>`<div class="card"><div class="row"><div><h3>🚘 ${escapeHtml(c.name)}</h3><div class="muted">${c.year} год</div></div><div class="price">${rub(c.estimated_value)}</div></div><button class="sell" data-id="${c.id}" style="width:100%;margin-top:10px">Выставить на аукцион</button></div>`).join(''):'<div class="card muted">Гараж пока пуст. Загляни на рынок!</div>';
+    document.querySelectorAll('.sell').forEach(b=>b.onclick=()=>createListing(b.dataset.id));
+  }
+  async function createListing(id){
+    const c=cars.find(x=>x.id===id);const value=prompt('Начальная цена аукциона, ₽',String(c.estimated_value));if(!value)return;
+    const price=Number(value);if(!Number.isInteger(price)||price<1000){notify('Укажи корректную цену.');return}
+    const {error}=await sb.rpc('create_auction_listing',{p_car_id:id,p_price:price});
+    if(error)notify(error.message);else{notify('Машина выставлена на общий аукцион!');refresh()}
+  }
+  function renderAuction(){
+    $('auctionList').innerHTML=listings.length?listings.map(l=>`<div class="card"><div class="row"><div><h3>🚘 ${escapeHtml(l.cars?.name||'Автомобиль')}</h3><div class="muted">${l.cars?.year||''} год · Аукцион</div></div><div class="price">${rub(l.price)}</div></div><button class="bid" data-id="${l.id}" style="width:100%;margin-top:10px">Купить за ${rub(l.price)}</button></div>`).join(''):'<div class="card muted">Пока нет активных лотов. Выставь первую машину!</div>';
+    document.querySelectorAll('.bid').forEach(b=>b.onclick=async()=>{const {error}=await sb.rpc('buy_auction_listing',{p_listing_id:b.dataset.id});if(error)notify(error.message);else{notify('Сделка завершена!');refresh()}});
+  }
+  function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  async function loadChat(){
+    const {data,error}=await sb.from('chat_messages').select('id,nickname,message,created_at').order('created_at',{ascending:false}).limit(50);
+    if(error){notify(error.message);return}
+    $('chatlog').innerHTML=(data||[]).reverse().map(m=>`<div class="msg"><b>${escapeHtml(m.nickname)}</b>: ${escapeHtml(m.message)}</div>`).join('');
+    $('chatlog').scrollTop=$('chatlog').scrollHeight;
+  }
+  async function sendChat(){
+    const message=$('chatinput').value.trim();if(!message)return;
+    const {error}=await sb.from('chat_messages').insert({user_id:user.id,nickname:profile.nickname,message});
+    if(error)notify(error.message);else{$('chatinput').value='';loadChat()}
+  }
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['market','garage','auction','chat','account'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));if(b.dataset.tab==='chat')loadChat()});
+  $('register').onclick=async()=>{
+    if(!sb){notify('Сначала настрой Supabase по инструкции в README.');return}
+    const email=$('email').value.trim(),password=$('password').value;
+    const {data,error}=await sb.auth.signUp({email,password});
+    if(error){$('authmsg').textContent=error.message;return}
+    $('authmsg').textContent=data.session?'Аккаунт создан!':'Проверь почту и подтверди регистрацию, затем войди.';
+    if(data.session){user=data.user;showGame();await refresh()}
+  };
+  $('login').onclick=async()=>{
+    if(!sb){notify('Сначала настрой Supabase по инструкции в README.');return}
+    const {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+    if(error){$('authmsg').textContent=error.message;return}
+    user=data.user;showGame();await refresh();
+  };
+  $('sendchat').onclick=sendChat;$('chatinput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
+  $('logout').onclick=async()=>{await sb.auth.signOut();user=null;profile=null;showAuth()};
+  if(sb){
+    const {data:{session}}=await sb.auth.getSession();
+    if(session){user=session.user;showGame();await refresh()}
+    sb.channel('live-chat').on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages'},()=>{if(!$('tab-chat').classList.contains('hidden'))loadChat()}).subscribe();
+    sb.channel('live-auction').on('postgres_changes',{event:'*',schema:'public',table:'auction_listings'},refresh).subscribe();
+  } else {$('authmsg').textContent='Демо-шаблон готов. Для запуска подключи бесплатный проект Supabase — инструкция в README.'}
+</script>
+</body></html>
