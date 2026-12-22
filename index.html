@@ -52,8 +52,8 @@
 <script type="module">
   import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
   // Вставь URL и anon key проекта Supabase в эти две строки.
-  const SUPABASE_URL = 'ВСТАВЬ_URL_SUPABASE';
-  const SUPABASE_ANON_KEY = 'ВСТАВЬ_ANON_KEY';
+  const SUPABASE_URL = 'const SUPABASE_URL = 'https://plibjmwnxywmwbbglaal.supabase.co';';
+  const SUPABASE_ANON_KEY = 'sb_publishable_krNomiz3LLwDPPght91H_Q_5eYv-4it';
   const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('ВСТАВЬ');
   const sb = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
   const $ = id => document.getElementById(id);
