@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CROWN CASINO — Demo</title>
+<style>
+:root{--bg:#090909;--panel:#15110c;--panel2:#20170d;--gold:#f3bd43;--gold2:#ffe5a0;--muted:#b9ad98;--line:#674719;--green:#4bd18a;--red:#ff7474}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#4a2a0a 0,transparent 42%),var(--bg);color:#fff;font:15px/1.45 Inter,Arial,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}.shell{min-height:100vh;display:grid;grid-template-columns:235px 1fr}
+aside{background:#080807;border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh}
+.brand{font-family:Georgia,serif;color:var(--gold2);font-weight:bold;font-size:25px;letter-spacing:2px;text-align:center;padding:10px 0 28px}.brand small{display:block;font:10px Arial;letter-spacing:4px;color:var(--gold);margin-top:5px}
+.nav{display:grid;gap:7px}.nav button{background:transparent;border:1px solid transparent;color:#ddd;text-align:left;padding:12px;border-radius:10px}.nav button:hover,.nav button.active{background:linear-gradient(90deg,#4c310d,#1c1409);border-color:#9c6a20;color:var(--gold2)}
+.aside-note{position:absolute;bottom:18px;left:16px;right:16px;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--muted);font-size:12px}
+main{min-width:0}.top{height:68px;border-bottom:1px solid #38260e;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#080807d9;position:sticky;top:0;z-index:3;backdrop-filter:blur(10px)}
+.toplinks{display:flex;gap:18px;color:#c9bda9}.right{display:flex;align-items:center;gap:12px}.wallet{border:1px solid var(--line);border-radius:10px;padding:9px 13px;color:var(--gold2);background:#171109;font-weight:bold}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:800;background:linear-gradient(135deg,#ffe38c,#c98513);color:#211403}.btn.ghost{background:#17120c;border:1px solid var(--line);color:var(--gold2)}.btn.small{padding:8px 11px;font-size:13px}
+.content{max-width:1320px;margin:auto;padding:26px}.hero{min-height:330px;border:1px solid #8e611e;border-radius:20px;overflow:hidden;background:linear-gradient(90deg,#090909 0%,#090909e8 40%,#09090935 100%),url('https://images.unsplash.com/photo-1606167668584-78701c57f13d?auto=format&fit=crop&w=1600&q=85') center/cover;display:flex;align-items:center;box-shadow:0 18px 55px #000}.hero-copy{padding:38px;max-width:640px}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:11px;font-weight:bold}.hero h1{font:clamp(38px,5vw,62px)/.98 Georgia,serif;color:var(--gold2);margin:12px 0}.hero p{color:#e8dfd0;max-width:470px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:26px 0 14px}.section-head h2{margin:0;color:var(--gold2);font:26px Georgia,serif}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.tile,.panel{background:linear-gradient(145deg,#21170c,#100e0b);border:1px solid var(--line);border-radius:15px;padding:18px}.tile{min-height:160px;display:flex;flex-direction:column;justify-content:space-between}.tile .emoji{font-size:38px}.tile h3{margin:6px 0;color:var(--gold2)}.tile p{margin:0 0 12px;color:var(--muted);font-size:13px}.tile button{width:100%}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.stat{padding:15px;border:1px solid #4d371a;border-radius:12px;background:#100d09}.stat b{display:block;color:var(--gold2);font-size:20px}.page{display:none}.page.active{display:block}
+.gamebox{max-width:900px;margin:20px auto;background:radial-gradient(ellipse at center,#16422d,#092016 72%);border:7px solid #583b16;border-radius:22px;padding:25px;text-align:center;min-height:360px;box-shadow:inset 0 0 45px #0008,0 20px 50px #0008}.gamebox h2{font:30px Georgia;color:#ffe4a0}.reels{display:flex;justify-content:center;gap:12px;margin:25px 0;perspective:900px}.reel-window{position:relative;width:104px;height:112px;overflow:hidden;background:linear-gradient(90deg,#8b5a16,#fff0b0 12%,#f8edcf 24%,#fff8df 76%,#b47a20);color:#251707;border:5px solid #b17a25;border-radius:13px;box-shadow:inset 0 0 18px #6b430e,0 7px 0 #5c3a0d,0 0 20px #f4b52d55}.reel-window:before,.reel-window:after{content:'';position:absolute;left:0;right:0;height:22px;z-index:2;pointer-events:none}.reel-window:before{top:0;background:linear-gradient(#3a250f88,transparent)}.reel-window:after{bottom:0;background:linear-gradient(transparent,#3a250f88)}.reel-strip{position:absolute;top:0;left:0;right:0;will-change:transform}.symbol{height:102px;display:grid;place-items:center;font-size:55px;font-weight:bold;text-shadow:0 2px 2px #8a641f}.reel-window.spinning{box-shadow:inset 0 0 22px #6b430e,0 7px 0 #5c3a0d,0 0 28px #ffc44eaa}.reel-window.spinning .reel-strip{filter:blur(1.2px)}.reels:after{content:'';position:absolute;display:none}.slot-machine{position:relative;display:inline-block;padding:12px 18px 17px;border-radius:20px;background:linear-gradient(145deg,#8a5512,#2a1708 25%,#110b07 75%,#9a6118);border:2px solid #dba43c;box-shadow:0 0 30px #f6b82c44,inset 0 0 18px #000}.slot-machine:before{content:'♛  CROWN JACKPOT  ♛';display:block;color:#ffe4a0;letter-spacing:3px;font-size:12px;font-weight:bold;margin:0 0 10px}.payline{position:absolute;z-index:3;left:0;right:0;top:50%;height:2px;background:#ffcf52;box-shadow:0 0 9px #ffb000;opacity:.7;pointer-events:none}.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px 0}.result{min-height:28px;color:#ffe6a4;font-weight:bold}.field{background:#0d0b08;border:1px solid var(--line);color:#fff;padding:11px;border-radius:9px;width:110px}
+.roulette-wrap{position:relative;width:270px;height:270px;margin:22px auto 16px;display:grid;place-items:center;filter:drop-shadow(0 0 20px #f4b52d55)}
+.roulette{width:250px;height:250px;border-radius:50%;border:10px ridge #e5b64e;background:conic-gradient(from -8deg,#d9a51f 0 22.5deg,#171717 22.5deg 45deg,#c51f2b 45deg 67.5deg,#171717 67.5deg 90deg,#d9a51f 90deg 112.5deg,#c51f2b 112.5deg 135deg,#171717 135deg 157.5deg,#c51f2b 157.5deg 180deg,#d9a51f 180deg 202.5deg,#171717 202.5deg 225deg,#c51f2b 225deg 247.5deg,#171717 247.5deg 270deg,#d9a51f 270deg 292.5deg,#c51f2b 292.5deg 315deg,#171717 315deg 337.5deg,#147447 337.5deg 360deg);display:grid;place-items:center;box-shadow:inset 0 0 0 5px #ffe29a,inset 0 0 22px #000,0 0 0 5px #44270b;transition:transform 30s cubic-bezier(.10,.72,.12,1)}
+.roulette:before{content:'';position:absolute;width:220px;height:220px;border-radius:50%;border:1px dashed #ffe7a4aa}
+.roulette span{background:radial-gradient(circle,#3c2810,#080706);border:4px double #f4ca67;border-radius:50%;width:78px;height:78px;display:grid;place-items:center;font:bold 22px Georgia;color:#ffe7a4;box-shadow:0 0 18px #000}
+.wheel-pointer{position:absolute;z-index:2;top:-3px;left:calc(50% - 13px);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:29px solid #fff0a7;filter:drop-shadow(0 3px 3px #000)}
+.multipliers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:560px;margin:18px auto}
+.mult{padding:10px 6px;border-radius:10px;border:1px solid #ffffff35;font-weight:bold}.mult b{display:block;font-size:19px}
+.mult.black{background:linear-gradient(#333,#080808)}.mult.yellow{background:linear-gradient(#f3c53d,#80540a);color:#1b1203}.mult.red{background:linear-gradient(#e33b43,#75131b)}.mult.green{background:linear-gradient(#168a58,#06442b)}
+.roulette.spinning{filter:drop-shadow(0 0 28px #ffcf52)}
+.cards{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;min-height:124px;margin:20px}.playing-card{position:relative;width:78px;height:112px;flex:0 0 78px;border-radius:10px;background:linear-gradient(145deg,#fff,#eee);color:#171717;box-shadow:0 5px 13px #0009,inset 0 0 0 1px #d8d1c5;overflow:hidden;font-family:Georgia,serif}.playing-card.red{color:#bd2525}.card-corner{position:absolute;top:5px;left:7px;display:flex;flex-direction:column;align-items:center;font-size:17px;line-height:16px;font-weight:bold}.card-corner.bottom{top:auto;left:auto;right:7px;bottom:5px;transform:rotate(180deg)}.card-center{position:absolute;inset:23px 5px;display:grid;place-items:center;font-size:34px}.card-pips{font-family:Georgia,serif;font-size:25px;letter-spacing:1px;text-align:center;line-height:1.2}.face-art{width:48px;height:64px;border:2px solid currentColor;border-radius:8px;background:linear-gradient(145deg,#f8e8bd,#c99a48);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:inset 0 0 0 2px #fff9}.face-art .portrait{font-family:Arial,sans-serif;font-size:27px;line-height:29px}.face-art small{font: bold 9px Arial,sans-serif;letter-spacing:1px}.playing-card.ace .card-center{font-size:48px}.playing-card.back{background:repeating-linear-gradient(45deg,#25180c,#25180c 5px,#9a702c 5px,#9a702c 7px);color:#f5d37d}
+.offer{display:flex;justify-content:space-between;align-items:center;gap:15px}.offer h3{color:var(--gold2);margin:0 0 4px}.support-log{height:230px;overflow:auto;background:#0c0a08;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}.msg{padding:8px 10px;margin:7px 0;border-radius:9px;background:#21180d;max-width:85%}.msg.me{margin-left:auto;background:#46300f}.formrow{display:flex;gap:8px}.formrow input{flex:1;min-width:0}.notice{border:1px solid #70501f;background:#171108;color:#d7c8ad;border-radius:12px;padding:13px 15px;margin-top:20px;font-size:13px}
+.modalback{display:none;position:fixed;inset:0;background:#000b;z-index:8;align-items:center;justify-content:center;padding:20px}.modalback.show{display:flex}.modal{width:min(440px,100%);background:#171109;border:1px solid #9a6b22;border-radius:18px;padding:22px}.modal h2{color:var(--gold2);margin-top:0}.close{float:right;background:none;border:0;color:#fff;font-size:22px}
+@media(max-width:900px){.shell{grid-template-columns:1fr}aside{height:auto;position:relative;padding:10px 14px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:5px 0 10px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.aside-note{display:none}.top{padding:0 15px}.toplinks{display:none}.content{padding:16px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.multipliers{grid-template-columns:repeat(2,1fr)}.roulette-wrap{transform:scale(.88);margin:8px auto}.reel-window{width:78px;height:92px}.symbol{height:82px;font-size:43px}.hero{min-height:300px}.hero-copy{padding:22px}.grid,.stats{grid-template-columns:1fr 1fr}.wallet{font-size:12px}.top{height:60px}.right{gap:6px}.right .btn{padding:8px 10px}.tile{padding:13px}.reel{width:75px;height:75px;font-size:40px}}
+
+.view-switch{display:flex;gap:4px;padding:3px;border:1px solid #674719;background:#100d09;border-radius:11px}
+.view-btn{border:0;border-radius:8px;background:transparent;color:#c9bda9;padding:7px 9px;font-size:17px;line-height:1}
+.view-btn.active{background:linear-gradient(135deg,#ffe38c,#c98513);color:#211403;box-shadow:0 2px 8px #0008}
+body.mode-mobile .shell{grid-template-columns:1fr}
+body.mode-mobile aside{height:auto;position:relative;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line)}
+body.mode-mobile .brand{padding:3px 0 8px;font-size:20px}
+body.mode-mobile .brand small{font-size:9px;margin-top:2px}
+body.mode-mobile .nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:3px;scrollbar-width:thin}
+body.mode-mobile .nav button{white-space:nowrap;flex:0 0 auto;padding:9px 11px;font-size:13px}
+body.mode-mobile .aside-note{display:none}
+body.mode-mobile .top{height:auto;min-height:58px;padding:8px 10px;gap:8px;flex-wrap:wrap}
+body.mode-mobile .right{gap:6px;flex-wrap:wrap}
+body.mode-mobile .content{padding:12px;max-width:760px}
+body.mode-mobile .hero{min-height:250px}
+body.mode-mobile .hero-copy{padding:20px}
+body.mode-mobile .hero h1{font-size:clamp(34px,9vw,48px)}
+body.mode-mobile .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+body.mode-mobile .tile{min-height:145px;padding:12px}
+body.mode-mobile .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+body.mode-mobile .stat{padding:10px;font-size:12px}
+body.mode-mobile .stat b{font-size:15px}
+body.mode-mobile .gamebox{padding:15px 9px;min-height:0}
+body.mode-mobile .controls{gap:7px}
+body.mode-mobile .controls .btn{padding:10px 11px;font-size:13px}
+body.mode-mobile .wheel-wrap{transform:scale(.88);transform-origin:top center;margin-bottom:-12px}
+body.mode-mobile .roulette-legend{gap:5px}
+body.mode-mobile .mult-chip{padding:6px 8px;font-size:12px}
+body.mode-mobile .formrow{flex-wrap:wrap}
+body.mode-mobile .formrow .btn{flex:0 0 auto}
+body.mode-desktop .shell{min-width:1000px;grid-template-columns:235px minmax(0,1fr)}
+body.mode-desktop aside{height:100vh;position:sticky;top:0;padding:24px 16px}
+body.mode-desktop .brand{font-size:25px;padding:10px 0 28px}
+body.mode-desktop .nav{display:grid;overflow:visible}
+body.mode-desktop .nav button{white-space:normal;padding:12px}
+body.mode-desktop .aside-note{display:block}
+body.mode-desktop .top{height:68px;padding:0 28px;flex-wrap:nowrap}
+body.mode-desktop .content{max-width:1320px;padding:26px}
+body.mode-desktop .hero{min-height:330px}
+body.mode-desktop .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.mode-desktop .stats{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){body.mode-desktop{overflow-x:auto}}
+@media(max-width:520px){body.mode-mobile .stats{grid-template-columns:1fr 1fr}body.mode-mobile .right .btn{padding:8px 9px;font-size:12px}body.mode-mobile .wallet{font-size:12px}body.mode-mobile .hero{min-height:225px}}
+
+
+/* Уведомления о виртуальных выигрышах */
+.win-toast{position:fixed;right:22px;top:104px;z-index:9999;width:min(310px,calc(100vw - 28px));padding:15px 17px;border:1px solid #d5a744;border-radius:14px;background:linear-gradient(145deg,#211b10,#090909);box-shadow:0 12px 38px #000b,0 0 22px #d5a74433;color:#f8edcf;display:flex;gap:12px;align-items:center;opacity:0;transform:translateX(120%);pointer-events:none;transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.win-toast.show{opacity:1;transform:translateX(0)}
+.win-toast .toast-icon{font-size:30px}
+.win-toast strong{display:block;color:#f4cc70;font-size:16px;margin-bottom:3px}
+.win-toast .toast-amount{font-size:21px;font-weight:800;color:#fff}
+.win-toast small{display:block;color:#b9ad96;font-size:11px;margin-top:3px}
+@media(max-width:520px){.win-toast{right:12px;top:86px}}
+
+
+/* Online account gate */
+.auth-gate{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 0%,#52300c,#090909 58%);overflow:auto}
+.auth-card{width:min(440px,100%);padding:28px;border:1px solid #a9792a;border-radius:20px;background:linear-gradient(145deg,#21170c,#0d0b08);box-shadow:0 24px 80px #000b;text-align:center}
+.auth-card h1{font: bold 32px Georgia,serif;color:#ffe5a0;margin:0 0 6px;letter-spacing:2px}
+.auth-card p{color:#b9ad98;font-size:13px}
+.auth-tabs{display:flex;gap:8px;margin:20px 0}
+.auth-tabs button{flex:1;padding:10px;border-radius:9px;border:1px solid #674719;background:#100d09;color:#e9d8b5}
+.auth-tabs button.active{background:linear-gradient(135deg,#ffe38c,#c98513);color:#211403;font-weight:bold}
+.auth-card input{width:100%;margin:7px 0;padding:13px;border-radius:9px;border:1px solid #674719;background:#090807;color:#fff}
+.auth-submit{width:100%;margin-top:12px}
+.auth-message{min-height:22px;color:#ffe5a0;font-size:13px;margin-top:12px}
+.auth-legal{font-size:11px!important;color:#998c78!important}
+.account-pill{font-size:12px;color:#e8d39f}
+
+</style></head>
+<body>
+<div class="auth-gate" id="authGate">
+ <div class="auth-card">
+  <div style="font-size:35px;margin-bottom:8px">♛</div>
+  <h1>CROWN CASINO</h1>
+  <p>Войди или создай аккаунт, чтобы открыть демо-клуб.</p>
+  <div class="auth-tabs"><button id="loginTab" class="active" type="button" onclick="setAuthMode('login')">Вход</button><button id="registerTab" type="button" onclick="setAuthMode('register')">Регистрация</button></div>
+  <form id="authForm">
+   <input id="authUsername" autocomplete="username" placeholder="Логин (3–24 символа)" maxlength="24" required>
+   <input id="authEmail" type="email" autocomplete="email" placeholder="Электронная почта" style="display:none">
+   <input id="authPassword" type="password" autocomplete="current-password" placeholder="Пароль (от 8 символов)" minlength="8" required>
+   <input id="authReferral" placeholder="Реферальный код (необязательно)" maxlength="24">
+   <button class="btn auth-submit" id="authSubmit" type="submit">Войти</button>
+  </form>
+  <div class="auth-message" id="authMessage"></div>
+  <p class="auth-legal">Только демо-игры и виртуальные жетоны. Нет денежных ставок, депозитов или вывода средств.</p>
+ </div>
+</div>
+<div class="shell">
+<aside><div class="brand">♛ CROWN CASINO<small>DEMO EXPERIENCE</small></div>
+<div class="nav">
+<button class="active" data-page="home">⌂ Главная</button><button data-page="slots">🎰 Слоты</button><button data-page="roulette">🎡 Рулетка</button><button data-page="blackjack">🂡 Блэкджек</button><button data-page="bonuses">🎁 Бонусы</button><button data-page="support">♧ Поддержка</button>
+</div><div class="aside-note">Только виртуальные жетоны.<br>Пополнение и вывод денег отключены.</div></aside>
+<main><header class="top"><div class="toplinks"><span>♛ CROWN CLUB</span><span>Игры</span><span>Акции</span><span>Помощь</span></div><div class="right"><span class="account-pill" id="accountLabel"></span><button class="btn ghost small" id="inviteBtn" type="button" onclick="showReferralLink()" style="display:none">Пригласить</button><button class="btn ghost small" id="logoutBtn" type="button" onclick="logout()" style="display:none">Выйти</button><div class="view-switch" role="group" aria-label="Режим отображения"><button type="button" id="mobileModeBtn" class="view-btn" onclick="setViewMode('mobile')" title="Мобильная версия" aria-label="Мобильная версия">📱</button><button type="button" id="desktopModeBtn" class="view-btn" onclick="setViewMode('desktop')" title="Версия для ПК" aria-label="Версия для ПК">🖥️</button></div><div class="wallet">🪙 <span id="balance">10 000</span></div><button class="btn small" onclick="openTopup()">Демо-пополнение</button></div></header><div class="win-toast" id="winToast" role="status" aria-live="polite"><span class="toast-icon">🏆</span><div><strong>Демо-выигрыш!</strong><span class="toast-amount" id="winToastAmount">+5 000</span><small id="winToastGame">Виртуальные жетоны · демо-режим</small></div></div>
+<div class="content">
+<section class="page active" id="home"><div class="hero"><div class="hero-copy"><div class="eyebrow">WELCOME TO THE CROWN</div><h1>ТВОЯ ИГРА.<br>ТВОЯ КОРОНА.</h1><p>Погрузись в атмосферу CROWN CASINO. Испытай демо-игры, изучи механику и играй только виртуальными жетонами.</p><button class="btn" onclick="showPage('slots')">Выбрать игру →</button></div></div>
+<div class="section-head"><h2>Популярные игры</h2><span class="muted">DEMO MODE</span></div><div class="grid">
+<div class="tile"><div><div class="emoji">🎰</div><h3>Golden Sevens</h3><p>Три барабана и комбинации</p></div><button class="btn small" onclick="showPage('slots')">Играть</button></div>
+<div class="tile"><div><div class="emoji">🎡</div><h3>Royal Roulette</h3><p>Красное, чёрное или зелёное</p></div><button class="btn small" onclick="showPage('roulette')">Играть</button></div>
+<div class="tile"><div><div class="emoji">🂡</div><h3>Blackjack</h3><p>Набери ближе к 21</p></div><button class="btn small" onclick="showPage('blackjack')">Играть</button></div>
+<div class="tile"><div><div class="emoji">🎁</div><h3>Бонусный центр</h3><p>Демо-подарки и жетоны</p></div><button class="btn small" onclick="showPage('bonuses')">Открыть</button></div></div>
+<div class="stats"><div class="stat"><span class="muted">Игровой режим</span><b>DEMO</b></div><div class="stat"><span class="muted">Денежные ставки</span><b>Отключены</b></div><div class="stat"><span class="muted">Возрастное ограничение</span><b>18+</b></div></div></section>
+
+<section class="page" id="slots"><div class="section-head"><h2>🎰 Golden Sevens</h2><span class="muted">Демо-слоты</span></div><div class="gamebox"><h2>GOLDEN SEVENS</h2><p>Ставка виртуальными жетонами</p><input class="field" id="slotBet" type="number" min="10" max="1000" step="10" value="100"><div class="slot-machine"><div class="reels"><div class="reel-window" id="rw1"><div class="reel-strip" id="r1"></div></div><div class="reel-window" id="rw2"><div class="reel-strip" id="r2"></div></div><div class="reel-window" id="rw3"><div class="reel-strip" id="r3"></div></div><div class="payline"></div></div></div><button class="btn" onclick="spinSlots()">Крутить барабаны</button><div class="result" id="slotResult"></div></div></section>
+
+<section class="page" id="roulette"><div class="section-head"><h2>🎡 Royal Roulette</h2><span class="muted">Европейская демо-рулетка</span></div><div class="gamebox"><h2>ROYAL ROULETTE</h2><div class="roulette-wrap"><div class="wheel-pointer"></div><div class="roulette" id="wheel"><span id="rouletteNum">♛</span></div></div><p>Выбери сектор и смотри, где остановится колесо</p><div class="multipliers"><div class="mult black">⚫ ЧЁРНОЕ<b>2×</b></div><div class="mult yellow">🟡 ЖЁЛТОЕ<b>3×</b></div><div class="mult red">🔴 КРАСНОЕ<b>5×</b></div><div class="mult green">🟢 ЗЕЛЁНОЕ<b>50×</b></div></div><div class="controls"><button class="btn ghost" onclick="spinRoulette('black')">⚫ Чёрное · 2×</button><button class="btn" onclick="spinRoulette('yellow')">🟡 Жёлтое · 3×</button><button class="btn ghost" onclick="spinRoulette('red')">🔴 Красное · 5×</button><button class="btn ghost" onclick="spinRoulette('green')">🟢 Зелёное · 50×</button></div><p>Ставка: <input class="field" id="rouletteBet" type="number" min="10" max="1000" value="100"></p><div class="result" id="rouletteResult">Выбери цвет. Все расчёты ведутся только в виртуальных жетонах.</div></div></section>
+
+<section class="page" id="blackjack"><div class="section-head"><h2>🂡 Blackjack</h2><span class="muted">Демо-стол</span></div><div class="gamebox"><h2>BLACKJACK 21</h2><p>Дилер</p><div class="cards" id="dealerCards"></div><p>Твои карты</p><div class="cards" id="playerCards"></div><div class="result" id="bjResult">Нажми «Новая раздача», чтобы начать.</div><div class="controls"><input class="field" id="bjBet" type="number" min="10" max="1000" value="100"><button class="btn" onclick="newBlackjack()">Новая раздача</button><button class="btn ghost" onclick="hit()">Ещё карту</button><button class="btn ghost" onclick="stand()">Хватит</button></div></div></section>
+
+<section class="page" id="bonuses"><div class="section-head"><h2>🎁 Бонусный центр</h2><span class="muted">Виртуальные награды</span></div><div class="panel offer"><div><h3>Стартовый подарок</h3><div class="muted">Один раз добавь 1 000 демо-жетонов на тестовый баланс.</div></div><button class="btn" id="claim" onclick="claimBonus()">Забрать</button></div><div class="panel offer" style="margin-top:12px"><div><h3>Ежедневный сундук</h3><div class="muted">Демо-награда для проверки интерфейса.</div></div><button class="btn ghost" onclick="dailyBonus()">Открыть</button></div><div class="notice">Бонусы не имеют денежной стоимости, не обмениваются и не выводятся.</div></section>
+
+<section class="page" id="support"><div class="section-head"><h2>♧ Центр поддержки</h2><span class="muted">DEMO HELP DESK</span></div><div class="panel"><h3 style="color:var(--gold2)">Чем можем помочь?</h3><p class="muted">Это демонстрационный чат. Сообщения сохраняются только в текущем открытом окне и не отправляются оператору.</p><div class="support-log" id="supportLog"><div class="msg">Здравствуйте! Это демо-поддержка CROWN CASINO. Напишите, что хотите проверить.</div></div><div class="formrow"><input class="field" style="width:auto;flex:1" id="supportInput" placeholder="Напишите сообщение..." maxlength="500"><button class="btn" onclick="sendSupport()">Отправить</button></div><div class="muted" style="font-size:12px;margin-top:10px">Не отправляйте пароли, платёжные данные или личную информацию.</div></div></section>
+<div class="notice">CROWN CASINO — демонстрационный проект. Только виртуальные жетоны, без реальных ставок, денежных выигрышей, депозитов и вывода средств. Не предназначен для привлечения людей с игровой зависимостью.</div>
+</div></main></div>
+<div class="modalback" id="topupModal"><div class="modal"><button class="close" onclick="closeTopup()">×</button><h2>Демо-пополнение 🪙</h2><p class="muted">Добавь виртуальные жетоны. Это не платёж и не реальные деньги.</p><div class="controls"><button class="btn" onclick="topup(500)">+500</button><button class="btn" onclick="topup(1000)">+1 000</button><button class="btn" onclick="topup(5000)">+5 000</button></div><button class="btn ghost" onclick="closeTopup()">Закрыть</button></div></div>
+<script>
+let balance=10000, bonusUsed=false, bj={active:false,player:[],dealer:[],bet:0};
+const $=id=>document.getElementById(id);
+function fmt(n){return n.toLocaleString('ru-RU')}
+function update(){ $('balance').textContent=fmt(balance)}
+let winToastTimer;
+function showWinToast(amount,game){
+ if(!amount||amount<=0)return;
+ $('winToastAmount').textContent='+'+fmt(amount)+' жетонов';
+ $('winToastGame').textContent=game+' · виртуальные жетоны, не деньги';
+ const toast=$('winToast');toast.classList.remove('show');void toast.offsetWidth;toast.classList.add('show');
+ clearTimeout(winToastTimer);winToastTimer=setTimeout(()=>toast.classList.remove('show'),5200);
+}
+
+
+
+const API_BASE='';
+let authMode='login',currentUser=null;
+function setAuthMode(mode){
+ authMode=mode;
+ $('loginTab').classList.toggle('active',mode==='login');$('registerTab').classList.toggle('active',mode==='register');
+ $('authEmail').style.display=mode==='register'?'block':'none';
+ $('authReferral').style.display=mode==='register'?'block':'none';
+ $('authSubmit').textContent=mode==='register'?'Создать аккаунт':'Войти';
+ $('authPassword').autocomplete=mode==='register'?'new-password':'current-password';
+ $('authMessage').textContent='';
+}
+async function api(path,options={}){
+ const response=await fetch(API_BASE+'/api'+path,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})},credentials:'same-origin'});
+ const data=await response.json().catch(()=>({error:'Ошибка ответа сервера'}));
+ if(!response.ok)throw new Error(data.error||'Ошибка запроса');
+ return data;
+}
+async function enterApp(user){
+ currentUser=user;$('authGate').style.display='none';$('accountLabel').textContent='♛ '+user.username;$('logoutBtn').style.display='inline-block';$('inviteBtn').style.display='inline-block';
+ if(user.balance!==undefined){balance=Number(user.balance);update()}
+}
+$('authForm').addEventListener('submit',async e=>{
+ e.preventDefault();$('authSubmit').disabled=true;$('authMessage').textContent='Подключаемся…';
+ const body={username:$('authUsername').value.trim(),password:$('authPassword').value};
+ if(authMode==='register'){body.email=$('authEmail').value.trim();body.referralCode=$('authReferral').value.trim()}
+ try{const data=await api('/auth/'+authMode,{method:'POST',body:JSON.stringify(body)});await enterApp(data.user);$('authMessage').textContent=''}
+ catch(err){$('authMessage').textContent=err.message}
+ finally{$('authSubmit').disabled=false}
+});
+async function showReferralLink(){
+ try{
+  const data=await api('/referrals/me');
+  const link=location.origin+'/?ref='+encodeURIComponent(data.referralCode);
+  const text='Моя ссылка CROWN CASINO: '+link+' (код '+data.referralCode+'). Приглашено: '+data.invitedCount;
+  if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(link);alert('Реферальная ссылка скопирована!\\n'+text)}
+  else prompt('Скопируй свою реферальную ссылку:',link);
+ }catch(e){alert(e.message)}
+}
+async function logout(){try{await api('/auth/logout',{method:'POST',body:'{}'})}catch(e){}location.reload()}
+try{const ref=new URLSearchParams(location.search).get('ref');if(ref){setAuthMode('register');$('authReferral').value=ref}}catch(e){}
+(async()=>{try{const data=await api('/auth/me');await enterApp(data.user)}catch(e){$('authGate').style.display='grid'}})();
+
+function setViewMode(mode){
+ document.body.classList.toggle('mode-mobile',mode==='mobile');
+ document.body.classList.toggle('mode-desktop',mode==='desktop');
+ $('mobileModeBtn').classList.toggle('active',mode==='mobile');
+ $('desktopModeBtn').classList.toggle('active',mode==='desktop');
+ try{localStorage.setItem('crownViewMode',mode)}catch(e){}
+}
+(function initViewMode(){
+ let saved=null;try{saved=localStorage.getItem('crownViewMode')}catch(e){}
+ let mode=saved||((window.matchMedia&&window.matchMedia('(max-width: 760px)').matches)?'mobile':'desktop');
+ setViewMode(mode);
+})();
+
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function openTopup(){$('topupModal').classList.add('show')}function closeTopup(){$('topupModal').classList.remove('show')}
+function topup(n){balance+=n;update();closeTopup();alert('Добавлено '+fmt(n)+' виртуальных жетонов.')}
+function betFrom(id){let n=Number($(id).value);if(!Number.isInteger(n)||n<10||n>1000){alert('Ставка должна быть от 10 до 1 000 виртуальных жетонов.');return 0}if(n>balance){alert('Недостаточно виртуальных жетонов. Используй демо-пополнение.');return 0}balance-=n;update();return n}
+const slotSymbols=['🍒','🍋','🔔','💎','7️⃣','⭐','🍀'];
+let slotBusy=false;
+function buildReel(id){let strip=$(id);strip.innerHTML='';for(let i=0;i<34;i++){let el=document.createElement('div');el.className='symbol';el.textContent=slotSymbols[Math.floor(Math.random()*slotSymbols.length)];strip.appendChild(el)}}
+['r1','r2','r3'].forEach(buildReel);
+function spinSlots(){
+ if(slotBusy)return;
+ let b=betFrom('slotBet');if(!b)return;
+ slotBusy=true;$('slotResult').textContent='Барабаны вращаются…';
+ let results=slotSymbols.slice().sort(()=>Math.random()-.5).slice(0,3);
+ let durations=[1900,2650,3400];
+ ['r1','r2','r3'].forEach((id,i)=>{
+   let strip=$(id),win=results[i],items=[];
+   for(let j=0;j<34;j++)items.push(slotSymbols[Math.floor(Math.random()*slotSymbols.length)]);
+   let stopIndex=24+Math.floor(Math.random()*4);items[stopIndex]=win;
+   strip.innerHTML=items.map(s=>'<div class="symbol">'+s+'</div>').join('');
+   let frame=strip.parentElement;frame.classList.add('spinning');
+   strip.style.transition='none';strip.style.transform='translateY(0px)';
+   void strip.offsetHeight;
+   strip.style.transition='transform '+durations[i]+'ms cubic-bezier(.08,.72,.12,1)';
+   strip.style.transform='translateY(-'+(stopIndex*102)+'px)';
+   setTimeout(()=>frame.classList.remove('spinning'),durations[i]+80);
+ });
+ setTimeout(()=>{
+   let a=results,mult=a.every(x=>x===a[0])?(a[0]==='7️⃣'?10:5):(new Set(a).size===2?2:0);
+   let win=b*mult;balance+=win;update();if(win)showWinToast(win,'Слоты');slotBusy=false;
+   $('slotResult').textContent=win?'🎉 Выигрыш: +'+fmt(win)+' виртуальных жетонов ('+mult+'×)!':'Барабаны остановились. В этом раунде без выигрыша.';
+ },durations[2]+120);
+}
+let rouletteBusy=false;
+let rouletteAngle=0;
+function spinRoulette(color){
+ if(rouletteBusy)return;
+ let b=betFrom('rouletteBet');if(!b)return;
+ rouletteBusy=true;
+ const outcomes=['black','black','black','yellow','yellow','red','red','green'];
+ const c=outcomes[Math.floor(Math.random()*outcomes.length)];
+ const labels={black:'чёрное',yellow:'жёлтое',red:'красное',green:'зелёное'};
+ const mult={black:2,yellow:3,red:5,green:50};
+ const wheel=$('wheel');
+ // Каждый запуск добавляет несколько полных оборотов, чтобы колесо всегда шло вперёд.
+ // Финальный угол выбирается заранее, но результат показывается только после остановки.
+ const targetOffset={black:0,yellow:45,red:90,green:180}[c];
+ const extraTurns=7+Math.floor(Math.random()*3);
+ rouletteAngle += extraTurns*360 + targetOffset + Math.floor(Math.random()*28);
+ wheel.classList.add('spinning');
+ wheel.style.transform='rotate('+rouletteAngle+'deg)';
+ $('rouletteResult').textContent='Колесо плавно вращается… Подожди немного, пока стрелка выберет сектор.';
+ setTimeout(()=>{
+   wheel.classList.remove('spinning');$('rouletteNum').textContent=({black:'⚫',yellow:'🟡',red:'🔴',green:'🟢'}[c]);
+   if(c===color){let payout=b*mult[c];balance+=payout;showWinToast(payout,'Рулетка · '+labels[c]);$('rouletteResult').textContent='✨ Выпало '+labels[c]+' — '+mult[c]+'×! Начислено '+fmt(payout)+' виртуальных жетонов.'}
+   else $('rouletteResult').textContent='Выпало '+labels[c]+'. Выбранный цвет не совпал — попробуй ещё раз в демо-режиме.';
+   update();rouletteBusy=false;
+ },30100);
+}
+function card(){let v=Math.floor(Math.random()*13)+1,suit=['♠','♥','♦','♣'][Math.floor(Math.random()*4)];return v===1?{v:11,t:'A',s:suit}:v>=11?{v:10,t:['J','Q','K'][v-11],s:suit}:{v,t:String(v),s:suit}}
+function total(arr){let s=arr.reduce((a,c)=>a+c.v,0),aces=arr.filter(c=>c.t==='A').length;while(s>21&&aces){s-=10;aces--}return s}
+function drawCards(id,arr){$(id).innerHTML=arr.map(c=>{if(c.t==='?')return '<div class="playing-card back"></div>';let red=['♥','♦'].includes(c.s),face={J:['🤵','ВАЛЕТ'],Q:['👸','ДАМА'],K:['🤴','КОРОЛЬ']}[c.t],center=face?'<div class="face-art"><span class="portrait">'+face[0]+'</span><small>'+face[1]+'</small></div>':c.t==='A'?c.s:'<div class="card-pips">'+Array(Math.min(Number(c.t),10)).fill(c.s).join(' ')+'</div>';return '<div class="playing-card '+(red?'red ':'')+(c.t==='A'?'ace':'')+'"><div class="card-corner">'+c.t+'<span>'+c.s+'</span></div><div class="card-center">'+center+'</div><div class="card-corner bottom">'+c.t+'<span>'+c.s+'</span></div></div>'}).join('')}
+function newBlackjack(){if(bj.active){alert('Заверши текущую раздачу.');return}let b=betFrom('bjBet');if(!b)return;bj={active:true,bet:b,player:[card(),card()],dealer:[card(),card()]};drawCards('playerCards',bj.player);drawCards('dealerCards',[bj.dealer[0],{t:'?',s:'♠'}]);$('bjResult').textContent='Твоя сумма: '+total(bj.player)+'. Выбери «Ещё карту» или «Хватит».';if(total(bj.player)===21)stand()}
+function hit(){if(!bj.active)return;bj.player.push(card());drawCards('playerCards',bj.player);let t=total(bj.player);if(t>21){finishBJ('Перебор! Раунд проигран.',0)}else $('bjResult').textContent='Твоя сумма: '+t}
+function stand(){if(!bj.active)return;while(total(bj.dealer)<17)bj.dealer.push(card());let p=total(bj.player),d=total(bj.dealer),win=p>21?0:d>21||p>d?bj.bet*2:p===d?bj.bet:0;finishBJ('Твои '+p+' · Дилер '+d+'. '+(win>bj.bet?'Победа!':win===bj.bet?'Ничья.':'Дилер выиграл.'),win);drawCards('dealerCards',bj.dealer)}
+function finishBJ(msg,win){balance+=win;update();if(win>bj.bet)showWinToast(win,'Блэкджек');bj.active=false;$('bjResult').textContent=msg+(win?' Возврат/выплата: '+fmt(win)+' жетонов.':'');}
+function claimBonus(){if(bonusUsed){alert('Стартовый подарок уже получен.');return}bonusUsed=true;balance+=1000;update();$('claim').disabled=true;$('claim').textContent='Получено ✓'}
+function dailyBonus(){let n=250+Math.floor(Math.random()*251);balance+=n;update();alert('Демо-сундук: +'+n+' виртуальных жетонов!')}
+function sendSupport(){let input=$('supportInput'),v=input.value.trim();if(!v)return;let log=$('supportLog');let me=document.createElement('div');me.className='msg me';me.textContent=v;log.appendChild(me);input.value='';let reply=document.createElement('div');reply.className='msg';reply.textContent='Спасибо за сообщение! Это тестовый интерфейс: живой оператор пока не подключён.';setTimeout(()=>{log.appendChild(reply);log.scrollTop=log.scrollHeight},350);log.scrollTop=log.scrollHeight}
+$('supportInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendSupport()});update();
+</script></body></html>
